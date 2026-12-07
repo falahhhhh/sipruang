@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIPRUANG — Sistem Peminjaman Ruangan Kampus</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ================= Halaman Login / Daftar ================= -->
+  <section id="auth-screen" class="auth hidden">
+    <div class="auth-brand">
+      <div class="logo-mark big">S</div>
+      <h1>SIPRUANG</h1>
+      <p>Sistem Peminjaman Ruangan Kampus<br>terintegrasi dengan Google Calendar</p>
+      <ul class="auth-points">
+        <li>Ajukan peminjaman ruangan secara online</li>
+        <li>Jadwal bentrok otomatis ditolak</li>
+        <li>Peminjaman yang disetujui langsung muncul di Google Calendar</li>
+      </ul>
+    </div>
+    <div class="auth-card">
+      <div class="tabs">
+        <button class="tab active" data-auth-tab="login">Masuk</button>
+        <button class="tab" data-auth-tab="register">Daftar</button>
+      </div>
+
+      <form id="login-form" class="form">
+        <label>Email<input type="email" name="email" required autocomplete="username"></label>
+        <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+        <button class="btn primary block" type="submit">Masuk</button>
+        <p class="hint">Akun admin awal: <code>admin@kampus.ac.id</code> / <code>admin123</code></p>
+      </form>
+
+      <form id="register-form" class="form hidden">
+        <label>Nama lengkap<input name="name" required></label>
+        <div class="row2">
+          <label>NIM<input name="nim"></label>
+          <label>Organisasi / Unit<input name="organization" placeholder="mis. HIMA TI"></label>
+        </div>
+        <label>Email<input type="email" name="email" required autocomplete="username"></label>
+        <label>Password<input type="password" name="password" minlength="6" required autocomplete="new-password"></label>
+        <button class="btn primary block" type="submit">Buat akun</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= Aplikasi ================= -->
+  <section id="app-screen" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-mark">S</div>
+        <div><strong>SIPRUANG</strong><span>Peminjaman Ruangan</span></div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="sidebar-foot">
+        <div class="me">
+          <div class="avatar" id="me-avatar"></div>
+          <div><strong id="me-name"></strong><span id="me-role"></span></div>
+        </div>
+        <button class="btn ghost block" id="logout-btn">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title"></h2>
+          <p id="page-sub"></p>
+        </div>
+        <div id="gcal-badge" class="gcal-badge"></div>
+      </header>
+      <div id="view"></div>
+    </main>
+  </section>
+
+  <!-- Modal & notifikasi -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head"><h3 id="modal-title"></h3><button class="icon-btn" data-close>&times;</button></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div id="toasts"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

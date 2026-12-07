@@ -1,0 +1,13 @@
+{
+  "name": "sipruang",
+  "version": "2.0.0",
+  "description": "Sistem Peminjaman Ruangan Kampus Berbasis Web yang Terintegrasi dengan Google Calendar (Vercel + Supabase)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=20" },
+  "author": "Miftahul Fala",
+  "license": "MIT"
+}
